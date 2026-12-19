@@ -1,0 +1,8 @@
+{
+  "appId": "com.simfio.studio",
+  "appName": "Simfio Studio",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Simfio Studio",
+  "short_name": "Simfio",
+  "description": "Free no-code multi-page website & e-commerce builder for everyone.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#4f46e5"
+}
