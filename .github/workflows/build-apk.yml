@@ -1,0 +1,42 @@
+name: Build Simfio Studio Android APK (Free Cloud Build)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies & build Android APK
+        run: |
+          if [ -f "simfio_android_apk_project/package.json" ]; then
+            cd simfio_android_apk_project
+          fi
+          npm install
+          npx cap add android
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload SimfioStudio.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: SimfioStudio-APK
+          path: "**/app-debug.apk"
